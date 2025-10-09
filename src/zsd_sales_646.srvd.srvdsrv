@@ -1,0 +1,5 @@
+@EndUserText.label: 'SERVICE DEFINITION FOR sales'
+define service ZSD_SALES_646 {
+  expose ZC_SALES_646;
+  expose ZC_ITEM_646;
+}

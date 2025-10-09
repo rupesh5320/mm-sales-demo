@@ -1,0 +1,40 @@
+@Metadata.layer: #CORE
+
+@UI: {
+    headerInfo: {
+        typeName: 'Sales Order',
+        typeNamePlural: 'Sales Orders',
+        title: { type: #STANDARD, value: 'SorderId' },
+        description: { value: 'CustomerId' }
+    }
+}
+
+annotate entity ZC_SALES_646
+    with 
+{
+    
+    @UI.facet: [
+        { id: 'GeneralInfo', type: #IDENTIFICATION_REFERENCE, label: 'General Information', position: 10 },
+        { id: 'Items', type: #LINEITEM_REFERENCE, label: 'Sales Items', position: 20, targetElement: 'sales_item' }
+    ]
+
+    @UI: { lineItem: [ { position: 10, label: 'Sales Order ID' } ],
+           identification: [ { position: 10, label: 'Sales Order ID' } ] }
+    SorderId;
+
+    @UI: { lineItem: [ { position: 20, label: 'Order Date' } ],
+           identification: [ { position: 20, label: 'Order Date' } ] }
+    OrderDate;
+
+    @UI: { lineItem: [ { position: 30, label: 'Customer ID' } ],
+           identification: [ { position: 30, label: 'Customer ID' } ] }
+    CustomerId;
+
+    @UI: { lineItem: [ { position: 40, label: 'Net Amount' } ],
+           identification: [ { position: 40, label: 'Net Amount' } ] }
+    NetAmount;
+
+    @UI: { lineItem: [ { position: 50, label: 'Currency' } ],
+           identification: [ { position: 50, label: 'Currency' } ] }
+    Currencycode;
+}

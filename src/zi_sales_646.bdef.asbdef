@@ -1,0 +1,48 @@
+managed implementation in class zbp_i_sales_646 unique;
+strict ( 2 );
+
+define behavior for ZI_SALES_646 //alias <alias_name>
+persistent table zsales_header
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  create ( authorization : global );
+  update;
+  delete;
+  //field ( readonly ) SorderId;
+  validation customerVal on save { create; field CustomerId;}
+
+  association sales_item { create; }
+  mapping for zsales_header
+  {
+  SorderId = sorder_id;
+  OrderDate = order_date;
+  CustomerId = customer_id;
+  NetAmount = net_amount;
+  Currencycode  = currencycode;
+
+  }
+}
+
+define behavior for ZI_ITEM_646 //alias <alias_name>
+persistent table zsales_item_646
+lock dependent by sales_header
+authorization dependent by sales_header
+//etag master <field_name>
+{
+  update;
+  delete;
+  field ( readonly ) SorderId;
+  association sales_header;
+//  mapping for zsales_item_646
+//  {
+//  SorderId = sorder_id;
+//  ItemNo = item_no ;
+//  MaterialId = material_id;
+//  Quantity = quantity;
+//  Unit = unit;
+//  NetPrice =  net_price ;
+//  Currencycode = currencycode;
+//  }
+}
